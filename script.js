@@ -36,16 +36,6 @@ function updateArts() {
   setText("arts-summary", `현재 합산 점수: ${sum}, 사용 가능 점수: ${remain}`, ok ? "ok" : "warn");
 }
 
-function updateNonKnowledge() {
-  const B1 = val("B1"), B2 = val("B2"), B3 = val("B3"), B4 = val("B4"), B5 = val("B5");
-  const sum = B1 + B2 + B3 + B4 + B5, remain = 50 - sum;
-  const ok = sum === 50 &&
-             inRange(B1, 5, 30) && inRange(B2, 5, 30) &&
-             inRange(B3, 5, 30) && inRange(B4, 5, 30) &&
-             inRange(B5, 5, 30);
-  setText("nonknowledge-summary", `현재 합산 점수: ${sum}, 사용 가능 점수: ${remain}`, ok ? "ok" : "warn");
-}
-
 // 범위 체크
 function inRange(x, min, max) {
   return Number.isInteger(x) && x >= min && x <= max;
@@ -58,7 +48,6 @@ function calculate() {
   const A1 = val("A1"), A2 = val("A2");
   const A11 = val("A11"), A12 = val("A12"), A13 = val("A13");
   const A21 = val("A21"), A22 = val("A22"), A23 = val("A23");
-  const B1 = val("B1"), B2 = val("B2"), B3 = val("B3"), B4 = val("B4"), B5 = val("B5");
   const name = document.getElementById("name").value.trim() || "이름 미입력";
 
  // 상세 오류 표시 (상단)
@@ -86,14 +75,6 @@ function calculate() {
     showError(`예체능 점수의 합계는 10이어야 합니다. 현재 합계: ${A21 + A22 + A23} (음악 점수: ${A21}, 미술 점수: ${A22}, 체육 점수: ${A23})`);
     return;
   }
-if (!inRange(B1, 5, 30) || !inRange(B2, 5, 30) || !inRange(B3, 5, 30) || !inRange(B4, 5, 30) || !inRange(B5, 5, 30)) {
-    showError(`체력 점수, 외모 점수, 언변 점수, 재력 점수, 집안 점수는 5 미만 혹은 30 초과일 수 없습니다. (체력 점수: ${B1}, 외모 점수: ${B2}, 언변 점수: ${B3}, 재력 점수: ${B4}, 집안 점수: ${B5})`);
-    return;
-  }
-  if ((B1 + B2 + B3 + B4 + B5) !== 50) {
-    showError(`비지식 점수의 합계는 50이어야 합니다. 현재 합계: ${B1 + B2 + B3 + B4 + B5} (체력 점수: ${B1}, 외모 점수: ${B2}, 언변 점수: ${B3}, 재력 점수: ${B4}, 집안 점수: ${B5})`);
-    return;
-  }
 
   // 계산
   const AA1 = A1 * 0.1, AA2 = A2 * 0.1;
@@ -114,9 +95,6 @@ if (!inRange(B1, 5, 30) || !inRange(B2, 5, 30) || !inRange(B3, 5, 30) || !inRang
     <p><b>[예체능]</b><br>
       음악: ${AA210} / 미술: ${AA220} / 체육: ${AA230}
     </p>
-    <p><b>[비지식]</b><br>
-      체력: ${B1} / 외모: ${B2} / 언변: ${B3} / 재력: ${B4} / 집안: ${B5}
-    </p>
   `;
 }
 
@@ -126,7 +104,6 @@ document.addEventListener("DOMContentLoaded", () => {
   ["A1","A2"].forEach(id => document.getElementById(id).addEventListener("input", updateWeights));
   ["A11","A12","A13"].forEach(id => document.getElementById(id).addEventListener("input", updateAcademic));
   ["A21","A22","A23"].forEach(id => document.getElementById(id).addEventListener("input", updateArts));
-  ["B1","B2","B3","B4","B5"].forEach(id => document.getElementById(id).addEventListener("input", updateNonKnowledge));
 
   // 계산 버튼
   document.getElementById("calc-btn").addEventListener("click", calculate);
@@ -136,4 +113,5 @@ document.addEventListener("DOMContentLoaded", () => {
   updateAcademic();
   updateArts();
   updateNonKnowledge();
+
 });
